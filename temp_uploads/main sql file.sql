@@ -1,0 +1,1285 @@
+---DAY 1 is just a introduction of tool and downloading app--
+---DAY-2 SQL-- 
+CREATE DATABASE COMPANY;
+
+CREATE TABLE EMPLOYEE (
+	EMPLOYEE_ID SERIAL PRIMARY KEY,
+	NAME VARCHAR(100) NOT NULL,
+	POSITION VARCHAR(50),
+	DEPARTEMENT VARCHAR(50),
+	HIRING_DATE DATE,
+	SALARY NUMERIC(10, 2)
+);
+
+SELECT
+	*
+FROM
+	EMPLOYEE;
+
+INSERT INTO
+	EMPLOYEE (NAME, POSITION, DEPARTMENT, HIRING_DATE, SALARY)
+VALUES
+	(
+		'sheshu',
+		'Data anyalist',
+		'Data science',
+		'2022-12-15',
+		65000.00
+	),
+	(
+		'vikram',
+		'Data engineer',
+		'machine Learning',
+		'2022-12-05',
+		55000.00
+	),
+	(
+		'karthik',
+		'Data manupulation',
+		'Data encryption',
+		'2022-12-16',
+		50000.00
+	),
+	('Ramesh', 'Shop', 'shop', '2022-12-19', 50000.00);
+
+ALTER TABLE EMPLOYEE
+RENAME COLUMN DEPARTEMENT TO DEPARTMENT;
+
+TRUNCATE TABLE EMPLOYEE;
+
+TRUNCATE TABLE EMPLOYEE RESTART IDENTITY;
+
+CREATE TABLE EMPLOYEE4 (
+	EMPLOYEE_ID INT PRIMARY KEY,
+	NAME VARCHAR(100) NOT NULL,
+	POSITION VARCHAR(50),
+	DEPARTEMENT VARCHAR(50),
+	HIRING_DATE DATE,
+	SALARY NUMERIC(10, 2)
+);
+
+SELECT
+	*
+FROM
+	EMPLOYEE4;
+
+INSERT INTO
+	EMPLOYEE4 (
+		EMPLOYEE_ID,
+		NAME,
+		POSITION,
+		DEPARTEMENT,
+		HIRING_DATE,
+		SALARY
+	)
+VALUES
+	(
+		101,
+		'sheshu',
+		'Data anyalist',
+		'Data science',
+		'2022-12-15',
+		65000.00
+	),
+	(
+		102,
+		'vikram',
+		'Data engineer',
+		'machine Learning',
+		'2022-12-05',
+		55000.00
+	),
+	(
+		103,
+		'karthik',
+		'Data manupulation',
+		'Data encryption',
+		'2022-12-16',
+		50000.00
+	),
+	(
+		104,
+		'Ramesh',
+		'Shop',
+		'shop',
+		'2022-12-19',
+		50000.00
+	),
+	(
+		105,
+		'shankar',
+		'youtuber',
+		'youtuber',
+		'2022-12-25',
+		50000.00
+	);
+
+DELETE FROM EMPLOYEE4
+WHERE
+	EMPLOYEE_ID = 105;
+
+ALTER TABLE EMPLOYEE4
+DROP COLUMN SALARY;
+
+---DELETING TABLE---
+DROP TABLE IF EXISTS EMPLOYEE;
+
+DROP DATABASE IF EXISTS COMPANY2;
+
+---CREATING TABLE
+CREATE TABLE USERI (
+	USER_ID INT PRIMARY KEY,
+	NAME VARCHAR(50) NOT NULL,
+	EMAIL VARCHAR(50) UNIQUE,
+	AGE INTEGER CHECK (AGE >= 18),
+	REG_DATE TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+);
+
+SELECT
+	*
+FROM
+	USERI;
+
+---INSERTING DATA IN TABLE
+INSERT INTO
+	USERI (USER_ID, NAME, EMAIL, AGE)
+VALUES
+	(1, 'sheshu', 'palapati@gamil.com', 22);
+
+INSERT INTO
+	USERI (USER_ID, NAME, EMAIL, AGE)
+VALUES
+	(2, 'sheshu', 'sheshu@gamil.com', 19);
+
+DROP TABLE IF EXISTS USERS;
+
+---CREATE THE users TBALE---
+CREATE TABLE IF NOT EXISTS USERS (
+	USER_ID SERIAL PRIMARY KEY,
+	USERNAME VARCHAR(50) NOT NULL,
+	EMAIL VARCHAR(50) NOT NULL,
+	AGE INT,
+	CITY VARCHAR(50)
+);
+
+SELECT
+	*
+FROM
+	USERS;
+
+SELECT
+	EMAIL,
+	CITY
+FROM
+	USERS;
+
+--- INSERT 5 SAMPLES in a TBALE---
+INSERT INTO
+	USERS (USER_ID, USERNAME, EMAIL, AGE, CITY)
+VALUES
+	(101, 'sheshu', 'palap@gmail.com', 22, 'HYderabad'),
+	(102, 'vikram', 'palap@gmail.com', 25, 'HYderabad'),
+	(
+		103,
+		'karthik',
+		'palap@gmail.com',
+		25,
+		'HYderabad'
+	),
+	(104, 'Ramesh', 'palap@gmail.com', 26, 'HYderabad'),
+	(
+		105,
+		'shankar',
+		'palap@gmail.com',
+		22,
+		'HYderabad'
+	);
+
+SELECT
+	*
+FROM
+	USERS
+WHERE
+	USERNAME = 'sheshu'
+	AND EMAIL = 'palap@gmail.com';
+
+UPDATE USERS
+SET
+	AGE = 26
+WHERE
+	USERNAME = 'vikram';
+
+SELECT
+	*
+FROM
+	USERS
+ORDER BY
+	USER_ID ASC;
+
+UPDATE USERS
+SET
+	CITY = 'RAJASTHAN'
+WHERE
+	USERNAME = 'RAMESH';
+
+SELECT
+	*
+FROM
+	USERS;
+
+UPDATE USERS
+SET
+	CITY = 'CHENNAI'
+WHERE
+	AGE > 25;
+
+UPDATE USERS
+SET
+	AGE = 30,
+	CITY = 'Delhi'
+WHERE
+	USER_ID = 101;
+
+UPDATE USERS
+SET
+	EMAIL = 'vik@yaho.com'
+WHERE
+	USERNAME = 'vikram';
+
+UPDATE USERS
+SET
+	EMAIL = 'Ram@yaho.com'
+WHERE
+	USERNAME = 'Ramesh';
+
+UPDATE USERS
+SET
+	AGE = AGE + 1
+WHERE
+	EMAIL LIKE '%@gmail.com';
+
+DELETE FROM USERS
+WHERE
+	USER_ID = '106';
+
+DELETE FROM USERS
+WHERE
+	USER_ID = '106';
+
+INSERT INTO
+	USERS (USER_ID, USERNAME, EMAIL, AGE, CITY)
+VALUES
+	(106, 'shiva', 'shiva@gmail.com', 30, 'Hyderabad');
+
+SELECT
+	*
+FROM
+	USERS
+ORDER BY
+	USER_ID ASC;
+
+---Rename the usename coulmn to Full_name--
+ALTER TABLE USERS
+RENAME COLUMN USERNAME TO FULLNAME;
+
+---To change table age column datatype from INT to SMALLINT---
+ALTER TABLE USERS
+ALTER COLUMN AGE TYPE SMALLINT;
+
+---TO add a NOT COLUMN to city column--
+ALTER TABLE USERS
+ALTER COLUMN CITY
+SET NOT NULL;
+
+---adding check constraint to age column---
+ALTER TABLE USERS
+ADD CONSTRAINT AGE CHECK (AGE >= 18);
+
+ALTER TABLE USERS
+DROP CONSTRAINT AGE;
+
+INSERT INTO
+	USERS (USER_ID, FULLNAME, EMAIL, AGE, CITY)
+VALUES
+	(107, 'vijay', 'palap@gmail.com', 18, 'HYderabad');
+
+ALTER TABLE USERS
+RENAME TO CUSTOMER;
+
+DROP TABLE IF EXISTS EMPLOYEES;
+
+CREATE TABLE EMPLOYEES (
+	EMPLOYEE_ID INT PRIMARY KEY,
+	FIRST_NAME VARCHAR(50) NOT NULL,
+	LAST_NAME VARCHAR(50) NOT NULL,
+	DEPARTMENT VARCHAR(50),
+	SALARY DECIMAL(10, 2) CHECK (SALARY > 0),
+	JOINING_DATE DATE NOT NULL,
+	AGE INT CHECK (AGE >= 18)
+);
+
+SELECT
+	*
+FROM
+	EMPLOYEES;
+
+CREATE TABLE EMPLOYEES (
+	EMPLOYEE_ID INT PRIMARY KEY,
+	FIRST_NAME VARCHAR(50) NOT NULL,
+	LAST_NAME VARCHAR(50) NOT NULL,
+	DEPARTMENT VARCHAR(50),
+	SALARY DECIMAL(10, 2) CHECK (SALARY > 0),
+	JOINING_DATE DATE NOT NULL,
+	AGE INT CHECK (AGE >= 18)
+);
+
+SELECT
+	FIRST_NAME,
+	DEPARTMENT
+FROM
+	EMPLOYEES;
+
+UPDATE EMPLOYEES
+SET
+	SALARY = SALARY + (SALARY * 0.1)
+WHERE
+	DEPT_NAME = 'IT';
+
+DELETE FROM EMPLOYEES
+WHERE
+	AGE > 35;
+
+ALTER TABLE EMPLOYEES
+ADD COLUMN EMAIL VARCHAR(100);
+
+ALTER TABLE EMPLOYEES
+RENAME DEP_NAME TO DEPT_NAME;
+
+SELECT
+	FIRST_NAME,
+	LAST_NAME
+FROM
+	EMPLOYEES
+WHERE
+	JOINING_DATE > '2021-01-01';
+
+ALTER TABLE EMPLOYEES
+ALTER COLUMN SALARY TYPE INTEGER USING SALARY::INTEGER;
+
+SELECT
+	FIRST_NAME,
+	AGE,
+	SALARY
+FROM
+	EMPLOYEES
+ORDER BY
+	SALARY DESC;
+
+INSERT INTO
+	EMPLOYEES (
+		FIRST_NAME,
+		LAST_NAME,
+		DEPT_NAME,
+		SALARY,
+		JOINING_DATE,
+		AGE
+	)
+VALUES
+	('shiva', 'Kumar', 'IT', 75000, '2021-12-01', 30);
+
+SELECT
+	*
+FROM
+	EMPLOYEES;
+
+UPDATE EMPLOYEES
+SET
+	AGE = AGE + 1;
+
+DROP TABLE IF EXISTS EMPLOYEE3;
+
+CREATE TABLE EMPLOYEE3 (
+	EMPLOYEE_ID INT PRIMARY KEY,
+	FIRST_NAME VARCHAR(50) NOT NULL,
+	LAST_NAME VARCHAR(50) NOT NULL,
+	EMAIL VARCHAR(50),
+	DEPARTMENT VARCHAR(20),
+	SALARY NUMERIC(10, 2),
+	JOINING_DATE DATE,
+	AGE INT
+);
+
+ALTER TABLE EMPLOYEE3
+SET
+	JOINING_DATE STYLE = 'ISO, DMY';
+
+SELECT
+	*
+FROM
+	EMPLOYEE3;
+
+COPY EMPLOYEE3 (
+	EMPLOYEE_ID,
+	FIRST_NAME,
+	LAST_NAME,
+	EMAIL,
+	DEPARTMENT,
+	SALARY,
+	JOINING_DATE,
+	AGE
+)
+FROM
+	'‪C:\Users\sheshu\Downloads' DELIMITER ',' CSV HEADER;
+
+CREATE TABLE EMPLOYEE4 (
+	EMPLOYEE_ID INT PRIMARY KEY,
+	FIRST_NAME VARCHAR(50) NOT NULL,
+	LAST_NAME VARCHAR(50) NOT NULL,
+	EMAIL VARCHAR(50),
+	DEPARTMENT VARCHAR(20),
+	-- SALARY NUMERIC(10, 2),
+	AGE INT
+);
+
+SELECT
+	FIRST_NAME,
+	SALARY,
+	(SALARY * 0.10) AS BONUS
+FROM
+	EMPLOYEES;
+
+SELECT
+	FIRST_NAME,
+	LAST_NAME,
+	SALARY,
+	(SALARY * 12) AS ANNUAL_SALARY,
+	(SALARY * 0.05) INCREMENT_SALARY,
+	(SALARY + SALARY * 0.05) AS NEW_SALARY,
+	(SALARY * 1.05) AS NEW_SALARY2
+FROM
+	EMPLOYEES;
+
+---Using AND operator--
+SELECT
+	*
+FROM
+	EMPLOYEE3
+WHERE
+	AGE >= 45
+	AND SALARY >= 50000;
+
+---Using OR operator--
+SELECT
+	*
+FROM
+	EMPLOYEE3
+WHERE
+	AGE >= 60
+	OR SALARY >= 90000;
+
+---Using NOT opertor---
+SELECT
+	*
+FROM
+	EMPLOYEE3
+WHERE
+	NOT (DEPARTMENT = 'IT');
+
+---Rertrive employee whose salary is between 40000 to 60,000, Use BETWEEN operators---
+SELECT
+	FIRST_NAME,
+	LAST_NAME,
+	SALARY
+FROM
+	EMPLOYEE2
+WHERE
+	SALARY BETWEEN 400000 AND 600000;
+
+--Find employees whose email address end with @gmail.com -Use LIKE operators
+SELECT
+	FIRST_NAME,
+	LAST_NAME,
+	EMAIL
+FROM
+	EMPLOYEE3
+WHERE
+	EMAIL LIKE '%gmail.com';
+
+---Retrive employees who belong to either 'Finanace or'Marketing'  departments USe IN operators
+SELECT
+	FIRST_NAME,
+	LAST_NAME,
+	DEPARTMENT
+FROM
+	EMPLOYEE
+WHERE
+	DEPARTMENT IN ('FInanace', 'Marketing');
+
+--DAY 18--
+--Find employees where the email column is NULL(if applicable).
+SELECT
+	FIRST_NAME,
+	LAST_NAME,
+	EMAIL
+FROM
+	EMPLOYEE3
+WHERE
+	EMAIL IS NULL;
+
+--List employees sorted by salary in DESCENDING ORDER.
+SELECT
+	FIRST_NAME,
+	LAST_NAME,
+	SALARY
+FROM
+	EMPLOYEE3
+ORDER BY
+	SALARY DESC;
+
+--Retrieve the top 5 highest paid departements
+SELECT
+	FIRST_NAME,
+	LAST_NAME,
+	SALARY
+FROM
+	EMPLOYEE3
+ORDER BY
+	SALARY ASC
+LIMIT
+	3;
+
+--Retrieve a list of unique departments
+SELECT
+	COUNT(DISTINCT DEPARTMENT) AS DEP_UNIQUE_COUNT
+FROM
+	EMPLOYEE3;
+
+---DAY-19 sql---
+CREATE TABLE STUDENTS_2023 (
+	STUDENT_ID INT PRIMARY KEY,
+	STUDENT_NAME VARCHAR(100),
+	COURSE VARCHAR(50)
+);
+
+INSERT INTO
+	STUDENTS_2023 (STUDENT_ID, STUDENT_NAME, COURSE)
+VALUES
+	(1, 'sheshu', 'cse'),
+	(2, 'vikarm', 'IT'),
+	(3, 'ramesh', 'CS'),
+	(4, 'kartik', 'ML'),
+	(5, 'shankar', 'EEE');
+
+SELECT
+	*
+FROM
+	STUDENTS_2023;
+
+CREATE TABLE STUDENTS_2024 (
+	STUDENT_ID INT PRIMARY KEY,
+	STUDENT_NAME VARCHAR(100),
+	COURSE VARCHAR(50)
+);
+
+SELECT
+	*
+FROM
+	STUDENTS_2024;
+
+INSERT INTO
+	STUDENTS_2024 (STUDENT_ID, STUDENT_NAME, COURSE)
+VALUES
+	(1, 'vikky', 'MD'),
+	(2, 'shiva', 'MT'),
+	(3, 'ramesh', 'CS'),
+	(4, 'kartik', 'ML'),
+	(5, 'manoj', 'CS');
+
+---UNION--- Combines results, removes duplicates
+SELECT
+	STUDENT_NAME,
+	COURSE
+FROM
+	STUDENTS_2023
+UNION
+SELECT
+	STUDENT_NAME,
+	COURSE
+FROM
+	STUDENTS_2024;
+
+---UNION ALL-- Combines results,keep duplicates--
+SELECT
+	STUDENT_NAME,
+	COURSE
+FROM
+	STUDENTS_2023
+UNION ALL
+SELECT
+	STUDENT_NAME,
+	COURSE
+FROM
+	STUDENTS_2024;
+
+---INSTERSECT-- Returns common results in both tables--
+SELECT
+	STUDENT_NAME,
+	COURSE
+FROM
+	STUDENTS_2023
+INTERSECT
+SELECT
+	STUDENT_NAME,
+	COURSE
+FROM
+	STUDENTS_2024;
+
+---EXCEPT-- returns results in the first table but not in the second
+SELECT
+	STUDENT_NAME,
+	COURSE
+FROM
+	STUDENTS_2023
+EXCEPT
+SELECT
+	STUDENT_NAME,
+	COURSE
+FROM
+	STUDENTS_2024;
+
+---DAY-20--  Functions In SQL---
+CREATE TABLE PRODUCTS (
+	PRODUCT_ID SERIAL PRIMARY KEY,
+	PRODUCT_NAME VARCHAR(100),
+	CATEGORY VARCHAR(50),
+	PRICE NUMERIC(10, 2),
+	QUANTITY INT,
+	ADDED_DATE DATE,
+	DISCOUNT_RATE NUMERIC(5, 2)
+);
+
+INSERT INTO
+	PRODUCTS (
+		PRODUCT_NAME,
+		CATEGORY,
+		PRICE,
+		QUANTITY,
+		ADDED_DATE,
+		DISCOUNT_RATE
+	)
+VALUES
+	(
+		'Laptop',
+		'Electronics',
+		75000.50,
+		10,
+		'2024-01-15',
+		10.00
+	),
+	(
+		'Smartphone',
+		'Electronics',
+		45000.99,
+		25,
+		'2024-02-20',
+		5.00
+	),
+	(
+		'Headphones',
+		'Accessories',
+		1500.75,
+		50,
+		'2024-03-05',
+		15.00
+	),
+	(
+		'Office Chair',
+		'Furniture',
+		5500.00,
+		20,
+		'2023-12-01',
+		20.00
+	),
+	(
+		'Desk',
+		'Furniture',
+		8000.00,
+		15,
+		'2023-11-20',
+		12.00
+	),
+	(
+		'Monitor',
+		'Electronics',
+		12000.00,
+		8,
+		'2024-01-10',
+		8.00
+	),
+	(
+		'Printer',
+		'Electronics',
+		9500.50,
+		5,
+		'2024-02-01',
+		7.50
+	),
+	(
+		'Mouse',
+		'Accessories',
+		750.00,
+		40,
+		'2024-03-18',
+		10.00
+	),
+	(
+		'Keyboard',
+		'Accessories',
+		1250.00,
+		35,
+		'2024-03-18',
+		10.00
+	),
+	(
+		'Tablet',
+		'Electronics',
+		30000.00,
+		12,
+		'2024-02-28',
+		5.00
+	);
+
+SELECT
+	*
+FROM
+	PRODUCTS;
+
+---TOTAL qunatity Available of all products--
+SELECT
+	SUM(QUANTITY) AS TOTAL_QUANTITY
+FROM
+	PRODUCTS;
+
+SELECT
+	SUM(QUANTITY) AS QUANTITY_OF_ELE
+FROM
+	PRODUCTS
+WHERE
+	CATEGORY = 'Electronics'
+	AND PRICE > 20000;
+
+---TOTAl number of product--
+SELECT
+	COUNT(*) AS TOTAL_PRODUCTS
+FROM
+	PRODUCTS;
+
+SELECT
+	COUNT(*) AS TOTAL_PRODUCTS
+FROM
+	PRODUCTS
+WHERE
+	PRODUCT_NAME LIKE '%phone';
+
+---AVERAGE price of products--
+SELECT
+	AVG(PRICE) AS AVERAGE_PRICE
+FROM
+	PRODUCTS;
+
+---AVERAGE price of products--
+SELECT
+	AVG(PRICE) AS AVERAGE_PRICE
+FROM
+	PRODUCTS
+WHERE
+	CATEGORY = 'Acessories'
+	OR ADDED_DATE > '2024-02-01';
+
+SELECT
+	*
+FROM
+	PRODUCTS;
+
+---MAXIMUM price and MINIMUM Price--
+SELECT
+	MAX(PRICE) AS MAX_PRICE,
+	MIN(PRICE) AS MIN_PRICE
+FROM
+	PRODUCTS;
+
+---DAY 21-- String functions---
+---get all the category in uppercase--
+SELECT
+	UPPER(CATEGORY) AS CATEGORY_CAPITAL
+FROM
+	PRODUCTS;
+
+--get all the category in lowercase--
+SELECT
+	LOWER(CATEGORY) AS CATEGORY_CAPITAL
+FROM
+	PRODUCTS;
+
+---join product_name and category with text---
+SELECT
+	CONCAT(PRODUCT_NAME, '-', CATEGORY) AS PRODUCT_DETAILS
+FROM
+	PRODUCTS;
+
+---extract the first 5 characters from product_name--
+SELECT
+	SUBSTRING(PRODUCT_NAME, 1, 5) AS PROODUCT_CHAR
+FROM
+	PRODUCTS;
+
+---count length --
+SELECT
+	PRODUCT_NAME,
+	LENGTH(PRODUCT_NAME) AS COUNT_OF_CHARACTERS
+FROM
+	PRODUCTS;
+
+---Remove leading and trailing spacefrom string--
+SELECT
+	LENGTH(TRIM('    Monitor   ')) AS TRIM_TXT;
+
+SELECT
+	LENGTH('    Monitor   ') AS TRIM_TXT;
+
+---Replace the word "phone" with 'device' in product names
+SELECT
+	REPLACE(PRODUCT_NAME, 'phone', 'device') AS UPDATED
+FROM
+	PRODUCTS;
+
+---get the first 3 characters of category--
+SELECT
+	LEFT(CATEGORY, 3) AS CATEGORY_CAPITAL
+FROM
+	PRODUCTS;
+
+---get the first 3 characters of category--
+SELECT
+	RIGHT(CATEGORY, 3) AS CATEGORY_CAPITAL
+FROM
+	PRODUCTS;
+
+--DAY-22--DATE AND TIME functions--
+---part-1--
+---1. NOW()-Get current date and time--
+SELECT
+	NOW() AS CURRENT_DATETIME;
+
+--2. CURRENT_DATE() --Get current Date
+SELECT
+	CURRENT_DATE AS TODAY_DATE;
+
+SELECT
+	ADDED_DATE,
+	CURRENT_DATE,
+	(CURRENT_DATE - ADDED_DATE) AS DAYS_DIFFERENCE
+FROM
+	PRODUCTS;
+
+---3.EXTRACT() -extract parts of a date
+---extract the year, month abd day from the added_date column.
+SELECT
+	PRODUCT_NAME,
+	EXTRACT(
+		YEAR
+		FROM
+			ADDED_DATE
+	) AS YEAR_ADDED,
+	EXTRACT(
+		MONTH
+		FROM
+			ADDED_DATE
+	) AS MONTH_ADDED,
+	EXTRACT(
+		DAY
+		FROM
+			ADDED_DATE
+	) AS DAY_ADDED
+FROM
+	PRODUCTS;
+
+---4. AGE()--calculate age between Dates
+--Caculate the time difference between added_date and today's date.
+SELECT
+	PRODUCT_NAME,
+	AGE (CURRENT_DATE, ADDED_DATE) AS AGE_SINCE_ADDED
+FROM
+	PRODUCTS;
+
+---5. TO_CAHR() -- format Dates as strings
+--format added_dates in a custom format(DD-MM-YYYY).
+SELECT
+	PRODUCT_NAME,
+	TO_CHAR(ADDED_DATE, 'DD-Month-YY') AS FORMATED_DATE
+FROM
+	PRODUCTS;
+
+---DAY-23--
+---DATE AND TIME FUCTIONS-
+--6. DATE_PART() - GET specific date part
+---extract the day of the week from added_date
+SELECT
+	PRODUCT_NAME,
+	ADDED_DATE,
+	DATE_PART('dow', ADDED_DATE) AS DAY_OF_WEEK
+FROM
+	PRODUCTS;
+
+SELECT
+	PRODUCT_NAME,
+	ADDED_DATE,
+	DATE_PART('month', ADDED_DATE) AS DAY_OF_WEEK
+FROM
+	PRODUCTS;
+
+SELECT
+	PRODUCT_NAME,
+	ADDED_DATE,
+	DATE_PART('year', ADDED_DATE) AS DAY_OF_WEEK
+FROM
+	PRODUCTS;
+
+--7.-DATE_TRUNC() --truncate the date to precision
+---truncate added_date to the start of month
+SELECT
+	PRODUCT_NAME,
+	ADDED_DATE,
+	DATE_TRUNC('week', ADDED_DATE) AS MONTH_START,
+	DATE_PART('dow', ADDED_DATE) AS DAY_OF_WEEK
+FROM
+	PRODUCTS;
+
+--8.-INTERVAL -add or subtract time intervals
+--add 6 months to the added_date.
+SELECT
+	PRODUCT_NAME,
+	ADDED_DATE,
+	ADDED_DATE + INTERVAL '3 months,20 hours,30 minutes,30 sec' AS NEW_DATE
+FROM
+	PRODUCTS;
+
+--9.CURRENT_TIME()- get currnet time
+--retrieve on current time.
+SELECT
+	CURRENT_TIME AS CURRENT_TIME_AS;
+
+--10.TO_DATE() -convert a string to date
+--convert a string into a date format.
+SELECT
+	TO_DATE('28-11-2024', 'DD-MM-YYY') AS CONVERTED_DATE;
+
+/*DAY-24-- Conditional functions in SQL
+--Categorizing Based on conditions
+*/
+SELECT
+	*
+FROM
+	PRODUCTS;
+
+SELECT
+	PRODUCT_NAME,
+	PRICE,
+	CASE
+		WHEN PRICE >= 500000 THEN 'Expensive'
+		WHEN PRICE >= 10000
+		AND PRICE <= 49999 THEN 'Modrate'
+		ELSE 'Affortable'
+	END AS PRICE_CATEGORY
+FROM
+	PRODUCTS;
+
+SELECT
+	PRODUCT_NAME,
+	QUANTITY,
+	CASE
+		WHEN QUANTITY >= 10 THEN 'In Stock'
+		WHEN QUANTITY BETWEEN 6 AND 9  THEN 'Limited stock'
+		ELSE 'Out of Stock soon'
+	END AS STOCK_STATUS
+FROM
+	PRODUCTS;
+
+SELECT
+	PRODUCT_NAME,
+	CATEGORY,
+	CASE
+		WHEN CATEGORY LIKE 'Electronics%' THEN 'Electronic Item'
+		WHEN CATEGORY LIKE 'Furniture%' THEN 'Furniture Item'
+		ELSE 'Accessories Item'
+	END AS TYPE_OF_ITEMS
+FROM
+	PRODUCTS;
+
+--DAY-26--COALESCE FUNCTION--
+---Handling NUll VAlues--
+SELECT
+	*
+FROM
+	PRODUCTS;
+
+ALTER TABLE PRODUCTS
+ADD COLUMN DISCOUNT_PRICE NUMERIC(10, 2);
+
+ALTER TABLE PRODUCTS
+DROP COLUMN DISCOUNT_PRICE;
+
+UPDATE PRODUCTS
+SET
+	DISCOUNT_PRICE = NULL
+WHERE
+	PRODUCT_NAME IN ('Laptop', 'Desk');
+
+UPDATE PRODUCTS
+SET
+	DISCOUNT_PRICE = PRICE * 0.9
+WHERE
+	PRODUCT_NAME NOT IN ('Laptop', 'Desk');
+
+SELECT
+	PRODUCT_NAME,
+	PRICE,
+	DISCOUNT_PRICE
+FROM
+	PRODUCTS;
+
+/* COALESCE is used handle NULL values of columns 
+BY COALESCE we can join both values as example shoew below
+*/
+SELECT
+	PRODUCT_NAME,
+	COALESCE(DISCOUNT_PRICE, PRICE) AS FINAL_PRICE
+FROM
+	PRODUCTS;
+
+---DAY-27---
+---Window functions---
+/* windows functions perform caculations across a set of table rows related to the current row. They
+are useful for ranking. Calculating runnung table, percentages, and much more.*/
+SELECT
+	*
+FROM
+	PRODUCTS;
+
+---Asign a unique row number to each product within the same category.
+SELECT
+	PRODUCT_NAME,
+	CATEGORY,
+	PRICE,
+	ROW_NUMBER() OVER (
+		PARTITION BY
+			CATEGORY
+		ORDER BY
+			PRICE DESC
+	) AS ROW_NUM
+FROM
+	PRODUCTS;
+
+SELECT
+	PRODUCT_NAME,
+	CATEGORY,
+	PRICE,
+	DENSE_RANK() OVER (
+		PARTITION BY
+			CATEGORY
+		ORDER BY
+			PRICE DESC
+	) AS ROW_NUM
+FROM
+	PRODUCTS;
+
+SELECT
+	PRODUCT_NAME,
+	CATEGORY,
+	PRICE,
+	RANK() OVER (
+		PARTITION BY
+			CATEGORY
+		ORDER BY
+			PRICE DESC
+	) AS ROW_NUM
+FROM
+	PRODUCTS;
+
+SELECT
+	PRODUCT_NAME,
+	CATEGORY,
+	PRICE,
+	SUM(PRICE) OVER (
+		PARTITION BY
+			CATEGORY
+		ORDER BY
+			PRICE ASC
+	) AS RUNING_TOTAL
+FROM
+	PRODUCTS;
+
+SELECT
+	PRODUCT_NAME,
+	CATEGORY,
+	PRICE,
+	SUM(PRICE) OVER (
+		PARTITION BY
+			CATEGORY
+		ORDER BY
+			PRICE DESC
+	) AS ROW_NUM
+FROM
+	PRODUCTS;
+
+SELECT
+	PRODUCT_NAME,
+	CATEGORY,
+	PRICE,
+	AVG(PRICE) OVER (
+		PARTITION BY
+			CATEGORY
+		ORDER BY
+			PRICE DESC
+	) AS ROW_NUM
+FROM
+	PRODUCTS;
+
+---DAY-28--
+---Joins in SQL---
+DROP TABLE IF EXISTS EMPLOYEE3;
+
+CREATE TABLE EMPLOYEE3 (
+	EMPLOYEE_ID SERIAL PRIMARY KEY,
+	FIRST_NAME VARCHAR(50),
+	LAST_NAME VARCHAR(50),
+	DEPARTMENT_ID INT
+);
+
+SELECT
+	*
+FROM
+	EMPLOYEE3;
+
+INSERT INTO
+	EMPLOYEE3 (FIRST_NAME, LAST_NAME, DEPARTMENT_ID)
+VALUES
+	('Sheshu', 'palapati', 101),
+	('ramesh', 'choudhary', 102),
+	('karthik', 'smash', 103),
+	('vikarm', 'vikky', NULL),
+	('shiva', 'bosana', 101);
+
+CREATE TABLE DEPARTMENT (DEPARTMENT_ID INT, DEPARTMENT_NAME VARCHAR(50));
+
+SELECT
+	*
+FROM
+	DEPARTMENT;
+
+DROP TABLE IF EXISTS DEPARTMENT;
+
+INSERT INTO
+	DEPARTMENT (DEPARTMENT_ID, DEPARTMENT_NAME)
+VALUES
+	(101, 'sales'),
+	(102, 'marketing'),
+	(103, 'IT'),
+	(104, 'HR');
+
+---INNER JOINS---
+SELECT
+	E.EMPLOYEE_ID,
+	E.FIRST_NAME,
+	E.LAST_NAME,
+	D.DEPARTMENT_ID,
+	D.DEPARTMENT_NAME
+FROM
+	EMPLOYEE3 E
+	INNER JOIN DEPARTMENT D ON E.DEPARTMENT_ID = D.DEPARTMENT_ID;
+
+---LEFT JOIN---
+---Retrives all employee3 and their department names,including those with a department---
+SELECT
+	E.EMPLOYEE_ID,
+	E.FIRST_NAME,
+	E.LAST_NAME,
+	D.DEPARTMENT_ID,
+	D.DEPARTMENT_NAME
+FROM
+	EMPLOYEE3 E
+	LEFT JOIN DEPARTMENT D ON E.DEPARTMENT_ID = D.DEPARTMENT_ID;
+
+---RIGHT JOINS---
+---Retrive all department and the employee3 working in them,including departments without--
+SELECT
+	E.EMPLOYEE_ID,
+	E.FIRST_NAME,
+	E.LAST_NAME,
+	D.DEPARTMENT_ID,
+	D.DEPARTMENT_NAME
+FROM
+	EMPLOYEE3 E
+	RIGHT JOIN DEPARTMENT D ON E.DEPARTMENT_ID = D.DEPARTMENT_ID;
+
+--day-29--
+--4.Full Outer Joins--
+---Retrive all employee3 and departments, including no - matching records from both tables--
+SELECT
+	E.EMPLOYEE_ID,
+	E.FIRST_NAME,
+	E.LAST_NAME,
+	D.DEPARTMENT_ID,
+	D.DEPARTMENT_NAME
+FROM
+	EMPLOYEE3 E
+	FULL OUTER JOIN DEPARTMENT D ON E.DEPARTMENT_ID = D.DEPARTMENT_ID;
+
+---5.Cross Join--
+---Retrive all possible cominations of employee3 and departments--
+---One row matchs will all departments--
+SELECT
+	E.EMPLOYEE_ID,
+	E.FIRST_NAME,
+	E.LAST_NAME,
+	D.DEPARTMENT_NAME
+FROM
+	EMPLOYEE3 E
+	CROSS JOIN DEPARTMENT D
+	---6.self Join--
+SELECT
+	E1.FIRST_NAME AS EMPLOYEE_NAME1,
+	E2.FIRST_NAME AS EMPLOYEE_NAME2,
+	D.DEPARTMENT_NAME
+FROM
+	EMPLOYEE3 E1
+	JOIN EMPLOYEE3 E2 ON E1.DEPARTMENT_ID = E2.DEPARTMENT_ID
+	AND E1.EMPLOYEE_ID <> E2.EMPLOYEE_ID
+	JOIN DEPARTMENT D ON E1.DEPARTMENT_ID = D.DEPARTMENT_ID;
+
+DELETE FROM EMPLOYEE;
+
+CREATE TABLE areas(
+     count SERIAL PRIMARY KEY,
+	 area_name VARCHAR(50),
+	 area_code INT
+);
+
+select * from areas;
+
+INSERT INTO areas (area_name, area_code) VALUES
+('Downtown', 1001),
+('Downtown', 1002),
+('Midtown', 1003),
+('Midtown', 1004),
+('Uptown', 1005),
+('Greenfield', 1006),
+('Lakeside', 1007),
+('Hilltop', 1008),
+('Seaside', 1009),
+('Riverside', 1010);
+
+select * from areas;
+
+SELECT count(area_name) - count(DISTINCT area_name) AS difference
+FROM areas;
